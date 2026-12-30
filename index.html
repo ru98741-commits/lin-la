@@ -11,10 +11,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="拎啦">
 <meta property="og:title" content="拎啦">
-<meta property="og:description" content="37 款聚會喝酒遊戲，手機、道具、空手都能玩">
+<meta property="og:description" content="36 款聚會喝酒遊戲，手機、道具、空手都能玩">
 <meta property="og:image" content="https://ru98741-commits.github.io/lin-la/icon-512.png">
 <title>拎啦</title>
-<meta name="description" content="聚會喝酒遊戲合輯，三十七款，手機、道具、空手都能玩。">
+<meta name="description" content="聚會喝酒遊戲合輯，三十六款，手機、道具、空手都能玩。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=WDXL+Lubrifont+TC&display=swap">
 <style>
 :root{color-scheme:light;--red:#c4261a;--deep:#8f160e;--yel:#ffd02e;--ink:#1d1210;--pap:#fff;--grn:#0c6b45;--soft:#fff0b8}
@@ -178,8 +178,7 @@ const G=[
 {id:'three',n:'經典三合一',min:2,max:12,tag:'開頭的人喊什麼，這局就玩什麼。',need:'每人五顆骰子和一個骰盅',how:['大家一起搖五顆骰子，看自己的，不給別人看。','開頭的人先喊，他喊的內容決定這局玩哪一種。','喊「幾個幾」就玩吹牛。','喊「紅、黑、單、雙」其中一種就玩紅黑雙單。','喊「比大小」就玩比大小。','輸的人當下一局開頭。'],more:()=>'<h3>紅黑雙單</h3>'+ol(['紅是 1、4，黑是 2、3、5、6。單是 1、3、5，雙是 2、4、6。','輪到的人喊紅、黑、單、雙其中一種。','所有人打開，把符合的骰子拿掉。','剩下的骰子重搖，換下一個還有骰子的人喊。','最後還剩骰子的人輸。如果最後幾個人同時拿光，就一起喝。'])+'<h3>比大小</h3>'+ol(['每個人決定要留哪幾顆骰子。','剩下的重搖一次。','比五顆的總和，最小的人輸，同分一起喝。'])+'<h3>吹牛</h3><p>照「吹牛」那一款的規則玩。</p>',drink:['每種玩法，輸的人都{2}。']},
 {id:'pwd',n:'骰子終極密碼',min:2,max:12,tag:'密碼是五顆骰子的總和，數到的人喝。',need:'五顆骰子和一個骰盅',how:['莊家搖五顆骰子，只有他能看，總和就是密碼。莊家這局不喊。','其他人從 1 開始輪流數，每次喊 1 到 3 個連續數字。','每個人這局有一次機會，可以選擇迴轉或 pass，不用喊數字。','喊的數字裡包含密碼，莊家就開盅，那個人輸，換他當莊家。','密碼一定在 5 到 30 之間。'],drink:['數到密碼的人{2}。']},
 {id:'mine',n:'踩地雷',min:2,max:12,tag:'先搖出地雷號碼，後面的人踩到幾顆喝幾份。',need:'五顆骰子',how:['第一個人搖五顆骰子，出現兩顆以上一樣的，那個點數就是地雷。','五顆都不同就換下一個人搖，直到有地雷。','接著其他人輪流搖五顆，看有幾顆是地雷號碼。','每個人都搖過一次後，換下一個人重新埋地雷。','同時搖出兩種對子時，用顆數多的；一樣多就用點數大的。'],drink:['搖到幾顆地雷就喝幾份，一份{1}。','一顆都沒有就安全過關。']},
-{id:'fate',n:'命運酒杯',min:2,max:12,tag:'六個杯子，空的加酒，有酒的喝掉。',need:'六個杯子編成 1 到 6 號、一顆骰子',how:['六個杯子一開始都是空的。','輪流擲一顆骰子，看對應號碼的杯子。','杯子是空的：倒酒進去。','杯子有酒：喝掉。','不管哪一種，做完都換下一位。'],drink:['每杯倒一份就好，一份{1}。']},
-{id:'russ',n:'俄羅斯輪盤',min:2,max:12,tag:'喝完還要繼續搖，搖到空杯才能停。',need:'六個杯子編成 1 到 6 號、一顆骰子',how:['輪流擲一顆骰子，看對應號碼的杯子。','杯子是空的：倒酒進去，換下一位。','杯子有酒：喝掉，然後繼續搖，直到搖到空杯為止。'],drink:['每杯倒一份就好，一份{1}。','連喝三杯的人可以喊停，直接換下一位。']},
+{id:'fate',n:'命運酒杯',min:2,max:12,tag:'六個杯子，空的加酒，有酒的喝掉。',need:'六個杯子編成 1 到 6 號、一顆骰子',how:['六個杯子一開始都是空的。','輪流擲一顆骰子，看對應號碼的杯子。','杯子是空的：倒酒進去。','杯子有酒：喝掉。','做完就換下一位。','想刺激一點可以加「俄羅斯輪盤」規則：喝完要繼續搖，直到搖到空杯才換人。'],drink:['每杯倒一份就好，一份{1}。','加了俄羅斯輪盤規則時，連喝三杯可以喊停，直接換下一位。']},
 {id:'ship',n:'鐵達尼號',min:2,max:12,phys:1,tag:'誰把小杯子弄沉，誰就整杯喝掉。',need:'一個大杯、一個 shot 杯、啤酒',how:['大杯倒半滿啤酒，讓 shot 杯浮在上面。','輪流往 shot 杯裡倒酒，多少都可以，但一定要倒。','倒完等三秒，沒沉就換下一位。','在你倒完三秒內沉下去，就是你輸。'],drink:['弄沉的人把大杯喝掉。','shot 杯裡建議也倒啤酒，不要混烈酒。喝不完可以找人分。']},
 {id:'stack',n:'疊骰子',min:2,max:12,phys:1,tag:'一直往上疊，倒在誰手上誰喝。',need:'骰子，越多越好',how:['第一個人放一顆骰子在桌上。','輪流用一隻手往上疊一顆。','放好後手離開三秒沒倒，換下一位。','在誰的回合倒掉，誰就輸。'],drink:['弄倒的人{2}。']},
 {id:'long',n:'攏縱來',min:3,max:10,phys:1,tag:'莊家出題，大家搶著排骰子，最慢的喝。',need:'每人五顆骰子',how:['莊家喊一個題目，例如「全部黑的」「黑的疊起來」「順子」「葫蘆」。','所有人同時動手，用自己的五顆骰子搖或排出來。','排完立刻舉手，最後一個舉手的人輸。','輸的人當下一局的莊家。'],more:()=>'<h3>可以喊的題目</h3>'+ul(['全部黑的：五顆都是 2、3、5、6','黑的疊起來：把黑色點數的骰子疊成一柱','紅的疊起來：把 1 和 4 疊成一柱','順子：1 2 3 4 5 或 2 3 4 5 6','葫蘆：三顆一樣加兩顆一樣','全部一樣：五顆同點']),drink:['最後舉手的人{1}。','舉手了卻排錯的人{2}。']},
@@ -194,7 +193,7 @@ const G=[
 {id:'eye',n:'對到眼就喝酒',min:4,max:12,free:1,phys:1,tag:'抬頭看一個人，剛好對到眼就喝。',need:'不用任何器材',how:['所有人低頭閉眼。','一起數一、二、三，抬頭看向某一個人，不能臨時換人。','剛好互相看著的兩個人就算對到眼。','沒有人對到就再來一次。'],drink:['對到眼的兩個人各{1}。']},
 {id:'heart',n:'心臟病',min:3,max:10,phys:1,tag:'拍桌搶牌，只能用真的牌玩。',need:'一副撲克牌（去掉鬼牌），記得先把杯子移開',how:['牌平均發完，每人把牌面朝下疊好，不能看。','輪流翻一張放到中間，同時依序喊 1、2、3……到 13，再從 1 開始。','翻出的牌和喊的數字一樣時，所有人搶著用手蓋住牌堆。','最慢的人把中間的牌全部收走。','最先出完牌，並且撐過下一次拍牌的人獲勝。'],drink:['最慢的人{1}。','不該拍卻拍下去的人{1}，並收走牌堆。','結束時手上牌最多的人{2}。']}
 ];
-const CATS=[['撲克牌',['lady','king','nine','high','horse','bj','bus','gate','head','pbl','c99','big2','heart','ghost','seven']],['骰子',['liar','three','pwd','789','x18','mine','fate','russ','ship','stack','long']],['不用器材',['zoo','n369','u31','rev','f510','car','apt','eye']],['其他類',['knock','wolf','avalon']]];
+const CATS=[['撲克牌',['lady','king','nine','high','horse','bj','bus','gate','head','pbl','c99','big2','heart','ghost','seven']],['骰子',['liar','three','pwd','789','x18','mine','fate','ship','stack','long']],['不用器材',['zoo','n369','u31','rev','f510','car','apt','eye']],['其他類',['knock','wolf','avalon']]];
 const by=id=>G.find(g=>g.id==id);
 
 /* ---------- 狀態 ---------- */
@@ -256,7 +255,7 @@ const init=g=>{g.phase=g.mode=='multi'?'seat':'deal';g.i=0;
  if(g.id=='pwd'){const x=R(g);Object.assign(g,{dice:Array.from({length:5},()=>Math.floor(x()*6)+1),c:0,dir:1,turn:g.first||0,used:Array(g.n).fill(0),lose:null,msg:''})}
  if(g.id=='head')g.t={c:0,turn:g.first||0,lose:null,lap:0};
  if(g.id=='mine')Object.assign(g,{turn:0,mine:0,left:0,set:0,dice:null,msg:''});
- if(g.id=='fate'||g.id=='russ')Object.assign(g,{turn:0,cups:Array(6).fill(0),dice:null,msg:'',run:0,run2:0});
+ if(g.id=='fate')Object.assign(g,{turn:0,cups:Array(6).fill(0),dice:null,msg:'',run:0,run2:0});
  if(g.id=='zoo')Object.assign(g,{pool:shuf(ZOO,R(g))});
  if(g.id=='u31')Object.assign(g,{turn:0,c:0,lose:null,msg:'',h:[]});
  if(g.id=='789')Object.assign(g,{turn:0,dir:1,cup:0,dice:null,msg:'',who:null});
@@ -314,8 +313,8 @@ const amt1=n=>n*(S.amt==2?2:1);
 const RB={紅:x=>x==1||x==4,黑:x=>x!=1&&x!=4,單:x=>x%2==1,雙:x=>x%2==0};
 const PV={
 head(g){const t=g.t,o=t.lose!=null,q=[1,2,3].filter(n=>t.c+n<=13);return`<section class="pap face">${o?`<p>${nm(g,t.lose)} 頭上是</p>${bigC(hc(g,t.lose))}<div class="hit bad">${nm(g,t.lose)} 喊到自己了，${d(2)}</div>`:`<p>目前喊到</p><div class="big" style="font-size:100px">${t.c}</div>${t.lap&&!t.c?'<div class="hit">數到 13 都沒人中，從 1 再來</div>':''}<p>輪到 <b>${nm(g,t.turn)}</b>，要喊幾個數字？</p><div class="row" style="margin-top:14px">${q.map(n=>b('hc',Array.from({length:n},(_,i)=>t.c+i+1).join('、'),n,'','style="flex:1;min-height:60px;font-size:18px;padding-inline:4px"')).join('')}</div>`}</section>${o?`<section class="pap"><div class="list">${g.names.map((_,i)=>{const c=hc(g,i);return`<div><span>${nm(g,i)}</span><b>${SU[su(c)]}&#xFE0E; ${lab(rk(c))}</b></div>`}).join('')}</div></section>`+next('他先喊，再來一局'):''}`},
-cupV(g){return`<section class="pap face" style="padding-block:20px"><p>輪到</p><div class="big">${nm(g,g.turn)}</div><div class="cups">${g.cups.map((x,i)=>`<div class="${g.dice==i+1?'hot':''}"><svg viewBox="0 0 60 64" aria-hidden="true">${x?'<path d="M10 22h40l-4 36H14z" fill="#f4ae16"/><path d="M8 24q-2-12 9-12 6-7 13-2 9-5 13 3 10 0 9 11z" fill="#fff" stroke="#1d1210" stroke-width="1.5"/>':''}<path d="M7 8h46l-6 52H13z" fill="none" stroke="#1d1210" stroke-width="3"/></svg><b>${i+1} 號</b><small>${x?'有酒':'空的'}</small></div>`).join('')}</div>${g.dice?`<div class="hit ${g.bad?'bad':''}">${g.msg}</div>`:''}</section>${b('rcup',nm(g,g.turn)+(g.run2?' 繼續搖':' 擲骰'),'','go')}${g.run2>=3?`<div style="margin-top:10px">${b('rstop','喝三杯了，喊停換下一位')}</div>`:''}`},
-fate(g){return PV.cupV(g)},russ(g){return PV.cupV(g)},
+cupV(g){return`<section class="pap face" style="padding-block:20px"><p>輪到</p><div class="big">${nm(g,g.turn)}</div><div class="cups">${g.cups.map((x,i)=>`<div class="${g.dice==i+1?'hot':''}"><svg viewBox="0 0 60 64" aria-hidden="true">${x?'<path d="M10 22h40l-4 36H14z" fill="#f4ae16"/><path d="M8 24q-2-12 9-12 6-7 13-2 9-5 13 3 10 0 9 11z" fill="#fff" stroke="#1d1210" stroke-width="1.5"/>':''}<path d="M7 8h46l-6 52H13z" fill="none" stroke="#1d1210" stroke-width="3"/></svg><b>${i+1} 號</b><small>${x?'有酒':'空的'}</small></div>`).join('')}</div>${g.dice?`<div class="hit ${g.bad?'bad':''}">${g.msg}</div>`:''}</section>${b('rcup',nm(g,g.turn)+(g.run2?' 繼續搖':' 擲骰'),'','go')}${g.run2>=3?`<div style="margin-top:10px">${b('rstop','喝三杯了，喊停換下一位')}</div>`:''}<section class="pap"><h2>俄羅斯輪盤規則</h2><p style="margin-bottom:10px">喝完要繼續搖，搖到空杯才換人。</p>${b('russ',S.russ?'已開啟':'已關閉','',S.russ?'on':'alt')}</section>`},
+fate(g){return PV.cupV(g)},
 king(g){const c=g.pos?g.deck[g.pos-1]:null,k=c!=null&&lab(rk(c)),r=k&&KING[k];const prev=g.pos?(g.turn-1+g.n)%g.n:0;return`<section class="pap face">${c==null?`<p>第一位：${nm(g,0)}</p><div class="table">${cardS(null)}</div>`:`<p>${nm(g,prev)} 抽到</p><div class="table">${cardS(c)}</div><div class="big" style="font-size:44px">${r[0]}</div><p>${g.over?`第四張國王！${nm(g,prev)} 把公杯喝掉：${d(4)}。`:k=='K'?`第 ${g.kings} 張國王，往公杯加 ${S.amt==2?2:1} 口。`:esc(fill(kt(k)))}</p>`}</section>
 ${k=='J'&&!g.over?`<section class="pap"><label for="rule">把規矩記下來</label><input id="rule" maxlength="40" value="${esc(g.rule)}" placeholder="例如：不能說「喝」"></section>`:''}
 ${g.over?next():b('kdraw',`換 ${nm(g,g.turn)} 抽`,'','go')}
@@ -428,7 +427,8 @@ tr(){const g=S.g;if(!g.dice){g.dice=Array.from({length:5},die);g.keep=[0,0,0,0,0
 tn(){const g=S.g;g.sums[g.turn]=g.dice.reduce((a,x)=>a+x,0);g.dice=null;g.re=0;g.turn=(g.turn+1)%g.n;if(g.sums.every(x=>x!=null)){const m=Math.min(...g.sums);g.lose=g.sums.map((x,i)=>x==m?i:-1).filter(i=>i>=0)}},
 hc(v){const g=S.g,t=g.t,m=rk(hc(g,t.turn)),e=t.c+ +v;if(m>t.c&&m<=e){t.c=m;t.lose=t.turn;return}t.c=e;t.turn=(t.turn+1)%g.n;if(e>=13){t.c=0;t.lap++}},
 cdown(){U={cd:3};const u=U,k=setInterval(()=>{if(U!==u)return clearInterval(k);if(--u.cd<1){clearInterval(k);U={show:1};render()}else{const e=document.getElementById('cd');if(e)e.textContent=u.cd}},1000)},show0(){U={}},
-rcup(){const g=S.g,x=die(),i=x-1,w=nm(g,g.turn);g.dice=x;g.bad=!!g.cups[i];if(g.bad){g.cups[i]=0;g.msg=`${w} 搖到 ${x} 號，有酒，${d(1)}`;if(g.id=='russ'){g.run2++;return}}else{g.cups[i]=1;g.msg=`${w} 搖到 ${x} 號，空的，倒酒`}g.run2=0;g.turn=(g.turn+1)%g.n},
+rcup(){const g=S.g,x=die(),i=x-1,w=nm(g,g.turn);g.dice=x;g.bad=!!g.cups[i];if(g.bad){g.cups[i]=0;g.msg=`${w} 搖到 ${x} 號，有酒，${d(1)}`;if(S.russ){g.run2++;return}}else{g.cups[i]=1;g.msg=`${w} 搖到 ${x} 號，空的，倒酒`}g.run2=0;g.turn=(g.turn+1)%g.n},
+russ(){const g=S.g;S.russ=!S.russ;if(!S.russ&&g.run2)A.rstop()},
 rstop(){const g=S.g;g.run2=0;g.dice=null;g.turn=(g.turn+1)%g.n},
 rmine(){const g=S.g,x=Array.from({length:5},die),w=nm(g,g.turn);g.dice=x;g.bad=false;const nx=()=>g.turn=(g.turn+1)%g.n;
  if(!g.mine){const c=[1,2,3,4,5,6].map(k=>[x.filter(y=>y==k).length,k]).sort((p,q)=>q[0]-p[0]||q[1]-p[1])[0];if(c[0]>1){g.mine=c[1];g.left=g.n-1;g.set=g.turn;g.msg=`${w} 埋了地雷：${c[1]}`}else g.msg=w+' 五顆都不同，換下一位埋';nx();return}

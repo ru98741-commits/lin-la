@@ -36,6 +36,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overscroll-beha
 #nav button{background:none;color:#756762;min-height:58px;padding:5px;font-size:14px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:3px}#nav svg{width:26px;height:26px;fill:currentColor}#nav .cur{color:var(--red)}
 .play #nav{display:none}html{overflow-x:clip}#nav rect{stroke:#fff;stroke-width:1.6}
 #app.pg{animation:page .22s ease-out}@keyframes page{from{opacity:.2;transform:translateY(14px)}}
+.cnt{margin-top:14px;font-weight:700;min-height:1.6em}.cnt b{color:var(--yel);font-size:20px}.cnt:empty{display:none}
 .chip{display:flex;gap:12px;align-items:center;width:100%;background:var(--deep);margin-top:16px;text-align:left}.chip b{font-size:18px;color:var(--yel)}.chip span{flex:1;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .go{background:var(--yel);color:var(--ink);font-size:19px;min-height:56px;width:100%}
@@ -277,7 +278,7 @@ const roundReset=(g,r)=>{const seat=g.seat,con=g.con;g.round=r;init(g);if(g.mode
 const bar=t=>`<div class="wrap"><div class="bar">${b('back','返回')}<h1>${t}</h1>${S.v=='play'?b('rules','規則'):''}</div>`;
 const V={
 home(){const n=S.names.length,t=S.tab||'games';if(t=='games')return`<div class="top">${document.getElementById('scene').innerHTML}<h1>拎啦</h1><p>${G.length} 款遊戲，手機、道具、空手都能玩</p></div>
-<div class="wrap"><button class="chip" data-a="tab" data-v="table"><b>${n} 人</b><span>${['無酒精','一罰 1 口','一罰 2 口'][S.amt]}</span><u>更改</u></button><div class="tabs">${CATS.map(([t,l],i)=>b('cat',`${t}<small>${l.length} 款</small>`,i,(S.cat||0)==i?'on':'')).join('')}</div><p class="key"><span>手機或空手就能玩</span><span class="w">一定要準備道具</span></p><div class="menu">${CATS[S.cat||0][1].map(by).map(m=>`<button class="strip ${m.phys&&!m.free?'prop':''} ${n<m.min||n>m.max?'no':''}" data-a="open" data-v="${m.id}"><b class="${m.lat?'lat':''}" ${m.n.length>4?`style="font-size:${Math.floor(158/m.n.length)}px;letter-spacing:0"`:''}>${m.n}</b><small>${m.min==m.max?m.min:m.min+"–"+m.max} 人</small></button>`).join('')}</div>
+<div class="wrap"><p class="cnt" id="cnt">${cntT()}</p><button class="chip" data-a="tab" data-v="table"><b>${n} 人</b><span>${['無酒精','一罰 1 口','一罰 2 口'][S.amt]}</span><u>更改</u></button><div class="tabs">${CATS.map(([t,l],i)=>b('cat',`${t}<small>${l.length} 款</small>`,i,(S.cat||0)==i?'on':'')).join('')}</div><p class="key"><span>手機或空手就能玩</span><span class="w">一定要準備道具</span></p><div class="menu">${CATS[S.cat||0][1].map(by).map(m=>`<button class="strip ${m.phys&&!m.free?'prop':''} ${n<m.min||n>m.max?'no':''}" data-a="open" data-v="${m.id}"><b class="${m.lat?'lat':''}" ${m.n.length>4?`style="font-size:${Math.floor(158/m.n.length)}px;letter-spacing:0"`:''}>${m.n}</b><small>${m.min==m.max?m.min:m.min+"–"+m.max} 人</small></button>`).join('')}</div>
 <div style="margin-top:20px">${b('lucky','不知道玩什麼，抽一款','','go')}</div></div>`;
 if(t=='table')return`<div class="wrap"><div class="bar"><h1>這桌</h1></div><section class="pap"><h2>這桌有幾個人</h2><div class="step">${b('cnt','−',-1,'alt','aria-label="少一人"')}<b>${n}</b>${b('cnt','＋',1,'alt','aria-label="多一人"')}</div>
 <details ${U.nm?'open':''}><summary>改名字</summary><div class="names">${S.names.map((x,i)=>`<input id="nm${i}" value="${esc(x)}" maxlength="8" aria-label="第 ${i+1} 位的名字">`).join('')}</div></details>
@@ -482,6 +483,12 @@ quitYes(){document.getElementById('dlg').close();U.quit=1;A.back()},quitNo(){U.q
 const ask=()=>{document.getElementById('dlgb').innerHTML=`<h2>要離開這局嗎</h2><p>離開後這局的進度會消失。${S.g.code?'房號 '+S.g.code+' 可以再輸入一次重新加入。':''}</p><div class="two">${b('quitNo','繼續玩','','alt')}${b('quitYes','離開')}</div>`;document.getElementById('dlg').showModal();U.quit=0;return 1};
 const enter=o=>{S.id=o.id;start({...o,mode:'multi',names:Array.from({length:o.n},(_,i)=>i+1+' 號')})};
 
+/* 累計使用手機數：每支手機只加一次，數字存在免費計數服務 abacus.jasoncameron.dev */
+let cnt=0;try{cnt=+localStorage.getItem('linla-cnt')||0}catch(e){}
+const cntT=()=>cnt?`累計 <b>${cnt.toLocaleString('en-US')}</b> 支手機玩過`:'';
+const count=async()=>{if(!location.hostname.endsWith('github.io'))return;let seen=true;try{seen=!!localStorage.getItem('linla-seen')}catch(e){}
+ try{const q=await fetch(`https://abacus.jasoncameron.dev/${seen?'get':'hit'}/ru98741-commits.github.io/lin-la-phones`,{cache:'no-store'});if(!q.ok)return;const n=Math.floor(Number((await q.json()).value));if(!(n>0))return;cnt=n;localStorage.setItem('linla-cnt',n);localStorage.setItem('linla-seen','1')}catch(e){}
+ const el=document.getElementById('cnt');if(el)el.innerHTML=cntT()};
 const app=document.getElementById('app'),dlg=document.getElementById('dlg');let last='',page='';
 const render=()=>{if(S.v=='play'&&!S.g)S.v='home';app.innerHTML=V[S.v]();const g=S.g,k=[S.v,S.id,S.tab,g&&[g.phase,g.i,g.con,g.round,g.w?.ph,g.w?.st,g.a?.ph,g.a?.vi,g.l?.open,g.run]].join();document.body.className=S.v=='play'?'play':'';for(const x of document.querySelectorAll('#nav button'))x.className=x.dataset.v==(S.v=='room'||S.v=='game'?'games':S.tab||'games')?'cur':'';const pk=[S.v,S.id,S.tab].join();if(pk!=page){app.classList.remove('pg');void app.offsetWidth;app.classList.add('pg');page=pk}if(k!=last){scrollTo(0,0);last=k}};
 const act=e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const{a,v}=t.dataset;if(dlg.open&&!a.startsWith('quit'))dlg.close();if(A[a](v))return;save();render();const f=[...app.querySelectorAll('[data-a]')].find(x=>x.dataset.a==a&&x.dataset.v==v);f?.focus({preventScroll:true})};
@@ -490,7 +497,7 @@ document.getElementById('dlgx').addEventListener('click',()=>dlg.close());
 document.addEventListener('input',e=>{const i=e.target.id;if(/^nm\d/.test(i)){S.names[+i.slice(2)]=e.target.value;U.nm=1;save()}if(/^kr/.test(i)){const t=e.target.value.trim();(S.kr??={});if(t)S.kr[i.slice(2)]=t;else delete S.kr[i.slice(2)];U.kr=1;save()}if(i=='rule'){S.g.rule=e.target.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='code')app.querySelector('[data-a=join]').click()});
 const boot=x=>{if(x&&x.names)S=x;if(S.id&&!by(S.id)||S.g&&!by(S.g.id)){S.v='home';S.id=S.g=null}render()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);count();
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
